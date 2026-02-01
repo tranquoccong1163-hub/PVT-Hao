@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Register & Login - PREMIUM MAX 2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+      * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+      body {
+        background: linear-gradient(135deg, #caf0f8, #fbc4ab, #ffd6a5, #90e0ef, #a0ced9);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+      }
+      @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .card {
+        width: 420px;
+        background: #fff;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        padding: 45px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.4s;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+        font-weight: 700;
+        margin-bottom: 30px;
+        font-size: 28px;
+      }
+      .input-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 8px;
+      }
+      input {
+        width: 100%;
+        padding: 14px 15px;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        font-size: 15px;
+        outline: none;
+        background-color: #f8f9fa;
+        transition: 0.3s;
+      }
+      input:focus {
+        border-color: #00b4d8;
+        box-shadow: 0 0 10px rgba(0, 180, 216, 0.4);
+        background-color: #fff;
+      }
+      .password-wrapper {
+        position: relative;
+      }
+      .password-wrapper input {
+        padding-right: 50px;
+      }
+      .toggle-password {
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #888;
+        font-size: 18px;
+      }
+      .toggle-password:hover {
+        color: #00b4d8;
+      }
+      button {
+        width: 100%;
+        background: linear-gradient(135deg, #00b4d8, #48cae4);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 6px 15px rgba(0, 180, 216, 0.4);
+      }
+      button:hover {
+        background: linear-gradient(135deg, #0077b6, #0096c7);
+        transform: translateY(-3px);
+      }
+      .error {
+        color: #e63946;
+        font-size: 13px;
+        margin-top: 6px;
+        min-height: 20px;
+      }
+      .success {
+        color: #2a9d8f;
+        font-size: 14px;
+        margin-top: 6px;
+        min-height: 20px;
+        font-weight: 600;
+      }
+      #password-strength {
+        font-size: 13px;
+        margin-top: 6px;
+        font-weight: 600;
+      }
+      .switch {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+      .switch a {
+        color: #0096c7;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .switch a:hover {
+        text-decoration: underline;
+      }
+      .remember-group {
+        margin: 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .remember-group a {
+        color: #0096c7;
+      }
+      .fade-enter { opacity: 0; transform: translateY(30px); }
+      .fade-enter-active { opacity: 1; transform: translateY(0); transition: all 0.5s ease; }
+      .fade-exit { opacity: 1; transform: translateY(0); }
+      .fade-exit-active { opacity: 0; transform: translateY(-30px); transition: all 0.5s ease; }
+      #dashboard {
+        text-align: center;
+      }
+      #logout {
+        background: #e63946 !important;
+        margin-top: 20px;
+      }
+      #logout:hover {
+        background: #c1121f !important;
+      }
+      @media (max-width: 480px) {
+        .card { width: 92%; padding: 30px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="card">
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="panel">
+        <h2>Đăng ký tài khoản</h2>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="reg-username" placeholder="Nhập username" />
+          <div class="error" id="reg-username-error"></div>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="Nhập email" />
+          <div class="error" id="reg-email-error"></div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" placeholder="Nhập password" />
+            <span class="toggle-password"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="error" id="reg-password-error"></div>
+          <div id="password-strength"></div>
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-confirm" placeholder="Nhập lại password" />
+            <span class="toggle-password"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="error" id="reg-confirm-error"></div>
+        </div>
+        <button type="submit">Đăng ký ngay</button>
+        <div class="switch">
+          Đã có tài khoản? <a href="#" id="to-login">Đăng nhập</a>
+        </div>
+      </form>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="panel" style="display: none">
+        <h2>Đăng nhập Premium</h2>
+        <div class="success" id="login-success"></div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="Nhập username" />
+          <div class="error" id="login-username-error"></div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" placeholder="Nhập password" />
+            <span class="toggle-password"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="error" id="login-password-error"></div>
+        </div>
+        <div class="remember-group">
+          <label>
+            <input type="checkbox" id="remember-me" checked />
+            <span>Nhớ tôi</span>
+          </label>
+          <a href="#">Quên mật khẩu?</a>
+        </div>
+        <button type="submit">Đăng nhập</button>
+        <div class="switch">
+          Chưa có tài khoản? <a href="#" id="to-register">Đăng ký miễn phí</a>
+        </div>
+      </form>
+
+      <!-- DASHBOARD PREMIUM -->
+      <div id="dashboard" class="panel" style="display: none">
+        <h2>Chào mừng <span id="welcome-user" style="color: #00b4d8;"></span>! 🎉</h2>
+        <p>Bạn đã vào khu vực <strong>PREMIUM MAX</strong> thành công!</p>
+        <div style="margin-top: 30px; padding: 25px; background: linear-gradient(135deg, #a0ced9, #90e0ef); border-radius: 15px; color: #333;">
+          <h3>🔥 Nội dung độc quyền</h3>
+          <p>✓ Tốc độ tải siêu nhanh<br>✓ Không quảng cáo<br>✓ Hỗ trợ 24/7<br>✓ Tài nguyên VIP không giới hạn</p>
+        </div>
+        <button id="logout">Đăng xuất</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+      // Elements
+      const registerForm = document.getElementById("register-form");
+      const loginForm = document.getElementById("login-form");
+      const dashboard = document.getElementById("dashboard");
+      const toLogin = document.getElementById("to-login");
+      const toRegister = document.getElementById("to-register");
+      const logoutBtn = document.getElementById("logout");
+      const welcomeUser = document.getElementById("welcome-user");
+      const loginSuccess = document.getElementById("login-success");
+
+      // Panels
+      let currentPanel = registerForm;
+
+      // Fade functions
+      function fadeOut(element, callback) {
+        element.classList.add("fade-exit");
+        setTimeout(() => element.classList.add("fade-exit-active"), 10);
+        setTimeout(() => {
+          element.style.display = "none";
+          element.classList.remove("fade-exit", "fade-exit-active");
+          callback();
+        }, 500);
+      }
+      function fadeIn(element) {
+        element.style.display = "block";
+        element.classList.add("fade-enter");
+        setTimeout(() => element.classList.add("fade-enter-active"), 10);
+        setTimeout(() => element.classList.remove("fade-enter", "fade-enter-active"), 500);
+      }
+      function switchTo(panel) {
+        if (currentPanel === panel) return;
+        fadeOut(currentPanel, () => {
+          fadeIn(panel);
+          currentPanel = panel;
+        });
+      }
+
+      // Toggle password
+      document.querySelectorAll(".toggle-password").forEach(toggle => {
+        toggle.addEventListener("click", () => {
+          const input = toggle.parentElement.querySelector("input");
+          if (input.type === "password") {
+            input.type = "text";
+            toggle.innerHTML = '<i class="fas fa-eye"></i>';
+          } else {
+            input.type = "password";
+            toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+          }
+        });
+      });
+
+      // Password strength
+      const regPassword = document.getElementById("reg-password");
+      const strengthDiv = document.getElementById("password-strength");
+      regPassword.addEventListener("keyup", () => {
+        const val = regPassword.value;
+        let strength = 0;
+        if (val.length >= 8) strength++;
+        if (val.length >= 12) strength++;
+        if (/[a-z]/.test(val) && /[A-Z]/.test(val)) strength++;
+        if (/\d/.test(val)) strength++;
+        if (/[^a-zA-Z0-9]/.test(val)) strength++;
+
+        let text = "", color = "";
+        if (strength <= 2) { text = "Yếu"; color = "#e63946"; }
+        else if (strength <= 4) { text = "Trung bình"; color = "#ff9f1c"; }
+        else { text = "Mạnh"; color = "#2a9d8f"; }
+
+        strengthDiv.textContent = val ? `Độ mạnh: ${text}` : "";
+        strengthDiv.style.color = color;
+      });
+
+      // Load users
+      let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      // Check auto login
+      const savedUser = localStorage.getItem("currentUser") || sessionStorage.getItem("currentUser");
+      if (savedUser) {
+        welcomeUser.textContent = savedUser;
+        switchTo(dashboard);
+      }
+
+      // Register - FIXED: NO AUTO LOGIN
+      registerForm.addEventListener("submit", e => {
+        e.preventDefault();
+        let valid = true;
+        const username = document.getElementById("reg-username");
+        const email = document.getElementById("reg-email");
+        const password = document.getElementById("reg-password");
+        const confirm = document.getElementById("reg-confirm");
+
+        const usernameErr = document.getElementById("reg-username-error");
+        const emailErr = document.getElementById("reg-email-error");
+        const passwordErr = document.getElementById("reg-password-error");
+        const confirmErr = document.getElementById("reg-confirm-error");
+
+        [usernameErr, emailErr, passwordErr, confirmErr].forEach(el => el.textContent = "");
+
+        if (username.value.length < 6 || username.value.length > 18) {
+          usernameErr.textContent = "Username từ 6-18 ký tự";
+          valid = false;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value)) {
+          emailErr.textContent = "Email không hợp lệ";
+          valid = false;
+        }
+        if (password.value.length < 6) {
+          passwordErr.textContent = "Mật khẩu ít nhất 6 ký tự";
+          valid = false;
+        }
+        if (confirm.value !== password.value) {
+          confirmErr.textContent = "Mật khẩu không khớp";
+          valid = false;
+        }
+
+        if (valid) {
+          const usernameVal = username.value.trim();
+          const emailVal = email.value.trim();
+          const passwordVal = password.value;
+
+          if (users.some(u => u.username === usernameVal)) {
+            usernameErr.textContent = "Username đã tồn tại!";
+            return;
+          }
+          if (users.some(u => u.email === emailVal)) {
+            emailErr.textContent = "Email đã được sử dụng!";
+            return;
+          }
+
+          users.push({ username: usernameVal, email: emailVal, password: passwordVal });
+          localStorage.setItem("users", JSON.stringify(users));
+
+          // FIXED: Không set currentUser nữa
+          registerForm.reset();
+          strengthDiv.textContent = "";
+          confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+
+          // Chuyển sang login + điền sẵn username + thông báo
+          document.getElementById("login-username").value = usernameVal;
+          loginSuccess.textContent = "Đăng ký thành công! Giờ hãy đăng nhập nhé ❤️";
+          switchTo(loginForm);
+        }
+      });
+
+      // Login
+      loginForm.addEventListener("submit", e => {
+        e.preventDefault();
+        loginSuccess.textContent = "";
+        let valid = true;
+
+        const username = document.getElementById("login-username");
+        const password = document.getElementById("login-password");
+        const usernameErr = document.getElementById("login-username-error");
+        const passwordErr = document.getElementById("login-password-error");
+
+        usernameErr.textContent = "";
+        passwordErr.textContent = "";
+
+        if (username.value.length < 6 || username.value.length > 18) {
+          usernameErr.textContent = "Username từ 6-18 ký tự";
+          valid = false;
+        }
+        if (password.value.length < 6) {
+          passwordErr.textContent = "Mật khẩu ít nhất 6 ký tự";
+          valid = false;
+        }
+
+        if (valid) {
+          const usernameVal = username.value.trim();
+          const passwordVal = password.value;
+          const user = users.find(u => u.username === usernameVal);
+
+          if (!user) {
+            usernameErr.textContent = "Username không tồn tại";
+          } else if (user.password !== passwordVal) {
+            passwordErr.textContent = "Mật khẩu sai";
+          } else {
+            const remember = document.getElementById("remember-me").checked;
+            if (remember) {
+              localStorage.setItem("currentUser", usernameVal);
+            } else {
+              sessionStorage.setItem("currentUser", usernameVal);
+            }
+            loginForm.reset();
+            welcomeUser.textContent = usernameVal;
+            switchTo(dashboard);
+            
+            confetti({ particleCount: 250, spread: 80, origin: { y: 0.6 } });
+            window.location.href = "home.html"; // Redirect to home page after login
+          }
+        }
+      });
+
+      // Switch links
+      toLogin.addEventListener("click", e => { e.preventDefault(); switchTo(loginForm); });
+      toRegister.addEventListener("click", e => { e.preventDefault(); switchTo(registerForm); });
+
+      // Logout
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("currentUser");
+        sessionStorage.removeItem("currentUser");
+        switchTo(loginForm);
+        loginSuccess.textContent = "Đã đăng xuất thành công!";
+      });
+
+      // Quên mật khẩu
+      document.querySelectorAll('a[href="#"]').forEach(link => {
+        if (link.textContent === "Quên mật khẩu?") {
+          link.addEventListener("click", e => {
+            e.preventDefault();
+            alert("🚧 Tính năng khôi phục đang phát triển!\nLiên hệ admin@gmail.com để được hỗ trợ VIP ngay!");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

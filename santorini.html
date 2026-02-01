@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santorini - Du Lịch Xịn 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        .hero { background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/ba/35/35/caption.jpg?w=900&h=500&s=1'); background-size: cover; padding: 150px 0; color: white; text-align: center; }
+        #map { height: 400px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">Du Lịch Xịn</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Trang Chủ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Santorini 2025</h1>
+            <p>Đảo Hy Lạp lãng mạn với hoàng hôn và rượu vang.</p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2>Giới Thiệu</h2>
+            <p>Theo Where And Wander và One Girl Whole World 2025, Santorini là đảo nổi tiếng với mùa du lịch từ cuối tháng 3 đến đầu tháng 11. Tập trung vào luxury và văn hóa.</p>
+            <h2>Hoạt Động Nổi Bật</h2>
+            <ul>
+                <li>Đi bộ từ Fira đến Oia (TripAdvisor).</li>
+                <li>Bãi biển Perissa Black Sand (TripAdvisor).</li>
+                <li>Ăn uống và khách sạn yêu thích (Bon Traveler).</li>
+                <li>Tour rượu vang và hoàng hôn (YouTube guide).</li>
+                <li>Khám phá hang động và làng ẩn (One Girl Whole World).</li>
+            </ul>
+            <h2>Đặt Tour</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="name">Tên</label>
+                    <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="dates">Ngày Khởi Hành</label>
+                    <input type="date" class="form-control" id="dates" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Đặt Tour</button>
+            </form>
+            <h2>Bản Đồ</h2>
+            <div id="map"></div>
+        </div>
+    </section>
+
+    <footer class="text-center bg-dark text-white py-3">
+        <p>&copy; 2025 Du Lịch Xịn</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBcMqIzCvaHOuh72dEHEOzdMDDSO9EobF8&callback=initMap" async defer></script>
+    <script>
+        function initMap() {
+            const map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: 36.3932, lng: 25.4615 }, // Santorini
+                zoom: 12
+            });
+        }
+    </script>
+</body>
+</html>
